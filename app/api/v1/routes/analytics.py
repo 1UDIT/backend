@@ -19,7 +19,7 @@ async def upload_file(
 async def get_data(dataset_id: str):
     db = get_db()
 
-    data = await db.analytics_collection.find_one({
+    data = await db.analytics.find_one({
         "_id": ObjectId(dataset_id)
     })
 
@@ -34,12 +34,12 @@ async def get_data(dataset_id: str):
 async def delete_dataset(dataset_id: str, username: str, role: str): 
     db = get_db()
     if role == "admin":
-        result = await db.analytics_collection.delete_one({
+        result = await db.analytics.delete_one({
             "_id": ObjectId(dataset_id)
         })
 
     else:
-        result = await db.analytics_collection.delete_one({
+        result = await db.analytics.delete_one({
             "_id": ObjectId(dataset_id),
             "username": username
         })

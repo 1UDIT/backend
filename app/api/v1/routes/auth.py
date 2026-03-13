@@ -20,7 +20,7 @@ class LoginRequest(BaseModel):
 async def login(request: Request, data: LoginRequest): 
     db = get_db()
 
-    user = await db.users_collection.find_one(
+    user = await db.users.find_one(
         {"userName": data.userName}
     )
 
@@ -35,37 +35,20 @@ async def login(request: Request, data: LoginRequest):
         "role": user["role"],
     }
 
-# @router.get("/admin/data")
-# async def admin_data(role: str):
-
-#     if role != "admin":
-#         raise HTTPException(
-#             status_code=403,
-#             detail="Access denied"
-#         )
-
-#     data = await analytics_collection.find().to_list(100)
-
-#     for doc in data:
-#         doc["_id"] = str(doc["_id"])
-
-#     return data
- 
-
 @router.get("/files")
 async def get_files(username: str = Query(...), role: str = Query(...)):
     db = get_db()
 
     # Admin can see all files
     if role == "admin":
-        files = await db.analytics_collection.find(
+        files = await db.analytics.find(
             {},
             {"filename": 1, "uploaded_at": 1, "username": 1, "role":1}
         ).to_list(100)
 
     # Normal user sees only their files
     else:
-        files = await db.analytics_collection.find(
+        files = await db.analytics.find(
             {"username": username},
             {"filename": 1, "uploaded_at": 1, "role":1, "username": username}
         ).to_list(100)

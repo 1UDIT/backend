@@ -13,6 +13,13 @@ class UserCreate(BaseModel):
 async def create_user(user: UserCreate):
     db = get_db()
 
-    await db.users_collection.insert_one(user.model_dump())
+    # Check if username already exists
+    existing_user = await db.users.find_one({"userName": user.userName})
+
+    if existing_user:
+        return {"message": "Username already exists"}
+
+    # Insert new user
+    await db.users.insert_one(user.model_dump())
 
     return {"message": "User created successfully"}

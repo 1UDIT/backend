@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Business Analytics API",
+    title="Business analyticsAPI",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -66,4 +66,4 @@ app.include_router(api_router, prefix="/api/v1")
 
 @app.get("/")
 async def root():
-    return {"message": "Business Analytics API Running 🚀"}
+    return {"message": "Business analyticsAPI Running 🚀"}

@@ -53,14 +53,14 @@ async def process_data(file, username: str, role:str):
     }
 
     # Check if file already exists
-    existing = await db.analytics_collection.find_one({
+    existing = await db.analytics.find_one({
         "username": username,
         "filename": filename
     })
 
     # If file exists → update (doesn't count toward limit)
     if existing:
-        # await analytics_collection.update_one(
+        # await analytics.update_one(
         #     {"_id": existing["_id"]},
         #     {"$set": result}
         # )
@@ -68,7 +68,7 @@ async def process_data(file, username: str, role:str):
         return "file name exist"
 
     # Count how many files user already has
-    file_count = await db.analytics_collection.count_documents({
+    file_count = await db.analytics.count_documents({
         "username": username
     })
 
@@ -79,7 +79,7 @@ async def process_data(file, username: str, role:str):
         )
 
     # Insert new dataset
-    inserted = await db.analytics_collection.insert_one(result)
+    inserted = await db.analytics.insert_one(result)
     result["_id"] = str(inserted.inserted_id)
 
     return result
